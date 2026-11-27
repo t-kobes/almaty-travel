@@ -17,7 +17,7 @@ const NAV = [
 function LangSwitch() {
   const { lang, setLang } = useLang();
   return (
-    <div role="group" aria-label="Language" className="relative grid grid-cols-2 rounded-full border-2 border-line bg-white p-0.5 text-xs font-extrabold">
+    <div role="group" aria-label="Language" className="relative grid shrink-0 grid-cols-2 rounded-full border-2 border-line bg-white p-0.5 text-xs font-extrabold">
       <span
         aria-hidden
         className="absolute inset-y-0.5 left-0.5 w-[calc(50%-2px)] rounded-full bg-sky transition-transform duration-500 ease-[cubic-bezier(0.16,1,0.3,1)]"
@@ -64,9 +64,10 @@ export function Header() {
             href={wa(t({ ru: "Здравствуйте! Хочу подобрать тур из Алматы.", en: "Hello! I’d like to plan a tour from Almaty." }))}
             target="_blank"
             rel="noopener"
-            className="press inline-flex items-center gap-2 rounded-full bg-wa px-4 py-2.5 text-sm font-extrabold text-white shadow-[0_8px_20px_-8px_rgb(31_174_85/0.7)] hover:brightness-105"
+            aria-label="WhatsApp"
+            className="press inline-flex shrink-0 items-center gap-2 rounded-full bg-wa px-3 py-2.5 text-sm font-extrabold text-white shadow-[0_8px_20px_-8px_rgb(31_174_85/0.7)] hover:brightness-105 sm:px-4"
           >
-            <MessageCircle size={16} /> <span className="hidden sm:inline">{t({ ru: "Написать в", en: "Chat on" })}</span> WhatsApp
+            <MessageCircle size={16} /> <span className="hidden sm:inline">{t({ ru: "Написать в", en: "Chat on" })} WhatsApp</span>
           </a>
         </div>
       </div>
