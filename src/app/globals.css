@@ -1,0 +1,118 @@
+@import "tailwindcss";
+
+/* Цвета старого almaty-travel.kz: небо, солнце, тёплый белый */
+:root {
+  --paper: #fbfaf6;
+  --cream: #fff4d8;
+  --sky: #0a6bb5;
+  --sky-soft: #dcefff;
+  --sun: #f5a524;
+  --ink: #12324a;
+  --muted: #5b7385;
+  --line: rgb(18 50 74 / 0.12);
+  --wa: #1fae55;
+  --ease-out: cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+@theme inline {
+  --color-paper: var(--paper);
+  --color-cream: var(--cream);
+  --color-sky: var(--sky);
+  --color-sky-soft: var(--sky-soft);
+  --color-sun: var(--sun);
+  --color-ink: var(--ink);
+  --color-muted: var(--muted);
+  --color-line: var(--line);
+  --color-wa: var(--wa);
+  --font-sans: var(--font-body);
+  --font-display: var(--font-display);
+}
+
+html {
+  scroll-behavior: smooth;
+  scroll-padding-top: 88px;
+}
+
+body {
+  background: var(--paper);
+  color: var(--ink);
+  font-family: var(--font-body), system-ui, sans-serif;
+  caret-color: var(--sky);
+}
+
+::selection {
+  background: var(--sun);
+  color: var(--ink);
+}
+
+:focus-visible {
+  outline: 2px solid var(--sky);
+  outline-offset: 3px;
+  border-radius: 6px;
+}
+
+.display {
+  font-family: var(--font-display), system-ui, sans-serif;
+  font-weight: 700;
+  letter-spacing: -0.02em;
+  line-height: 1.05;
+  text-wrap-style: balance;
+}
+
+.press {
+  transition: transform 0.15s var(--ease-out), background-color 0.2s, color 0.2s, border-color 0.2s, box-shadow 0.2s;
+}
+.press:active {
+  transform: scale(0.97);
+}
+
+@keyframes rise {
+  from { opacity: 0; transform: translateY(18px); }
+  to { opacity: 1; transform: none; }
+}
+.rise {
+  animation: rise 0.8s var(--ease-out) both;
+}
+
+.js .reveal:not(.in) {
+  opacity: 0;
+  transform: translateY(20px);
+}
+.reveal {
+  transition: opacity 0.7s var(--ease-out), transform 0.7s var(--ease-out);
+  transition-delay: calc(var(--i, 0) * 70ms);
+}
+
+/* Путь маршрута на схеме прорисовывается заново при выборе */
+@keyframes draw {
+  from { stroke-dashoffset: var(--len); }
+  to { stroke-dashoffset: 0; }
+}
+.route-path {
+  stroke-dasharray: var(--len);
+  animation: draw 1.2s var(--ease-out) both;
+}
+@keyframes pop {
+  from { transform: scale(0); }
+  to { transform: scale(1); }
+}
+.stop {
+  transform-box: fill-box;
+  transform-origin: center;
+  animation: pop 0.45s var(--ease-out) both;
+}
+
+@keyframes float {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(-8px); }
+}
+.float {
+  animation: float 6s ease-in-out infinite;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  .rise, .route-path, .stop, .float { animation: none; }
+  .js .reveal:not(.in) { transform: none; }
+  .reveal { transition: opacity 0.3s; }
+}
