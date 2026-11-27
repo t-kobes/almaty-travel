@@ -23,6 +23,16 @@ function pathFor(stops: PlaceId[]) {
   return d;
 }
 
+// Смещения подписей, чтобы они не наезжали на путь и друг на друга
+const LABEL: Partial<Record<PlaceId, [number, number, "start" | "end" | "middle"]>> = {
+  almaty: [-16, 5, "end"],
+  bao: [0, 26, "middle"],
+  altyn: [-14, 5, "end"],
+  kaindy: [-14, 5, "end"],
+  kolsai: [12, 18, "start"],
+  saty: [14, 5, "start"],
+};
+
 function Map({ route }: { route: Route }) {
   const active = new Set(route.stops);
   return (
@@ -47,8 +57,9 @@ function Map({ route }: { route: Route }) {
               <circle cx={p.x} cy={p.y} r={on ? 8 : 5} fill={on ? "#0a6bb5" : "#9fb6c6"} stroke="#fff" strokeWidth="2.5" className={on ? "stop" : ""} style={{ animationDelay: `${0.25 + idx * 0.15}s` }} />
             )}
             <text
-              x={p.x + (id === "bao" ? -4 : 14)}
-              y={p.y + (id === "bao" ? 26 : 5)}
+              x={p.x + (LABEL[id]?.[0] ?? 14)}
+              y={p.y + (LABEL[id]?.[1] ?? 5)}
+              textAnchor={LABEL[id]?.[2] ?? "start"}
               className={`text-[13px] ${on || id === "almaty" ? "fill-[#12324a] font-extrabold" : "fill-[#8aa0b0] font-semibold"}`}
             >
               {p.name}
@@ -71,7 +82,7 @@ export function Routes() {
       </div>
 
       <div className="mt-10 grid items-start gap-6 lg:grid-cols-[1fr_1.05fr]">
-        <ul className="space-y-2.5">
+        <ul className="min-w-0 space-y-2.5">
           {ROUTES.map((r) => {
             const on = r.id === route.id;
             return (
@@ -99,7 +110,7 @@ export function Routes() {
           })}
         </ul>
 
-        <div className="lg:sticky lg:top-24">
+        <div className="min-w-0 lg:sticky lg:top-24">
           <div className="overflow-hidden rounded-[28px] border border-line bg-white shadow-[0_30px_60px_-40px_rgb(18_50_74/0.5)]">
             <div className="relative aspect-[16/9]">
               <Image key={route.photo} src={route.photo} alt={route.title} fill sizes="(min-width: 1024px) 50vw, 100vw" className="rise object-cover" />
