@@ -102,6 +102,32 @@ body {
   animation: pop 0.45s var(--ease-out) both;
 }
 
+/* Солнце восходит за коллажем — как солнце в логотипе старого сайта */
+@keyframes sunrise {
+  from { transform: translateY(90px) scale(0.85); opacity: 0; }
+  to { transform: none; opacity: 0.8; }
+}
+.sunrise {
+  animation: sunrise 1.8s var(--ease-out) 0.2s both;
+}
+
+@keyframes underline {
+  from { stroke-dashoffset: 1; }
+  to { stroke-dashoffset: 0; }
+}
+.underline-draw {
+  stroke-dasharray: 1;
+  animation: underline 0.9s var(--ease-out) 0.7s both;
+}
+
+/* Пунктир дороги бежит от Алматы к Чарыну */
+@keyframes road {
+  to { stroke-dashoffset: -24; }
+}
+.road-run {
+  animation: road 1.2s linear infinite;
+}
+
 @keyframes float {
   0%, 100% { transform: translateY(0); }
   50% { transform: translateY(-8px); }
@@ -112,7 +138,7 @@ body {
 
 @media (prefers-reduced-motion: reduce) {
   html { scroll-behavior: auto; }
-  .rise, .route-path, .stop, .float { animation: none; }
+  .rise, .route-path, .stop, .float, .sunrise, .underline-draw, .road-run { animation: none; }
   .js .reveal:not(.in) { transform: none; }
   .reveal { transition: opacity 0.3s; }
 }

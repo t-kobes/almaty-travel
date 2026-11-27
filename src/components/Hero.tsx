@@ -1,6 +1,7 @@
 import Image from "next/image";
 import { ArrowDown, MessageCircle, Quote } from "lucide-react";
 import { REVIEWS, wa } from "@/lib/data";
+import { RotatingWord } from "./RotatingWord";
 
 const TRUST = [
   { k: "с 2011", v: "года возим гостей" },
@@ -22,11 +23,18 @@ export function Hero() {
           <p className="rise inline-flex items-center gap-2 rounded-full bg-white/80 px-4 py-2 text-sm font-bold text-sky shadow-sm">
             <span className="size-2 rounded-full bg-sun" /> Летом и зимой · Алматы и окрестности
           </p>
-          <h1 className="rise display mt-6 text-[clamp(34px,4.6vw,62px)]" style={{ animationDelay: "0.08s" }}>
-            Частные туры из&nbsp;Алматы <span className="text-sky">на&nbsp;внедорожнике с&nbsp;гидом</span>
+          <h1 className="rise display mt-6 text-[clamp(36px,4.6vw,64px)] font-semibold leading-[1.02] tracking-[-0.035em]" style={{ animationDelay: "0.08s" }}>
+            <span className="block">Частные туры из&nbsp;Алматы</span>
+            <span className="relative block text-sky">
+              <RotatingWord words={["на Чарын", "на Кольсай", "на Каинды", "в Алтын-Эмель"]} />
+              {/* «от руки» солнечная черта под направлением */}
+              <svg aria-hidden viewBox="0 0 320 18" preserveAspectRatio="none" className="absolute -bottom-[0.22em] left-0 h-[0.24em] w-[min(100%,7.2em)]">
+                <path d="M4 12 C 70 4, 150 4, 316 9" fill="none" stroke="#f5a524" strokeWidth="7" strokeLinecap="round" pathLength={1} className="underline-draw" />
+              </svg>
+            </span>
           </h1>
           <p className="rise mt-6 max-w-[540px] text-lg leading-relaxed text-ink/80" style={{ animationDelay: "0.16s" }}>
-            Чарын, Кольсай, Каинды и Алтын-Эмель — только ваша компания. Гид-водитель встречает в отеле и строит день в вашем темпе.
+            На внедорожнике 4×4 с гидом-водителем. Встретим в отеле и поедем только вашей компанией — в вашем темпе.
           </p>
           <div className="rise mt-8 flex flex-wrap gap-3" style={{ animationDelay: "0.24s" }}>
             <a
@@ -53,6 +61,7 @@ export function Hero() {
 
         {/* Коллаж: живые лица + места, куда поедете */}
         <div className="relative mx-auto w-full max-w-[560px] pb-10">
+          <div aria-hidden className="sunrise pointer-events-none absolute -right-16 -top-20 size-[380px] rounded-full bg-[radial-gradient(circle,#ffd98a_0%,#f5a524_45%,rgba(245,165,36,0)_70%)] opacity-80 blur-[6px]" />
           <div className="rise relative aspect-[5/4] overflow-hidden rounded-[32px] shadow-[0_40px_80px_-40px_rgb(18_50_74/0.6)]" style={{ animationDelay: "0.1s" }}>
             <Image src="/photos/friends-lake.jpg" alt="Компания друзей радуется у горного озера" fill priority sizes="(min-width: 1024px) 45vw, 100vw" className="object-cover" />
           </div>
@@ -60,6 +69,19 @@ export function Hero() {
             <div className="relative aspect-[3/4]">
               <Image src="/photos/kolsay-lake-catamaran.webp" alt="Прогулка на катамаране по озеру Кольсай" fill sizes="20vw" className="object-cover" />
             </div>
+          </div>
+          <div className="rise absolute -bottom-4 right-2 z-10 w-[58%] rounded-2xl bg-white p-4 shadow-xl sm:-right-6" style={{ animationDelay: "0.7s" }}>
+            <div className="flex items-center justify-between text-sm font-extrabold">
+              <span>Алматы</span>
+              <span className="text-sky">Чарын</span>
+            </div>
+            <svg aria-hidden viewBox="0 0 200 24" className="mt-2 h-6 w-full">
+              <path d="M8 16 Q 100 -4 192 16" fill="none" stroke="#dcefff" strokeWidth="4" strokeLinecap="round" />
+              <path d="M8 16 Q 100 -4 192 16" fill="none" stroke="#0a6bb5" strokeWidth="4" strokeLinecap="round" strokeDasharray="2 10" className="road-run" />
+              <circle cx="8" cy="16" r="5" fill="#f5a524" />
+              <circle cx="192" cy="16" r="5" fill="#0a6bb5" />
+            </svg>
+            <p className="mt-2 text-xs font-semibold text-muted">1 день · внедорожник 4×4 · гид-водитель</p>
           </div>
           <div className="rise absolute -right-2 top-6 w-[62%] rounded-2xl bg-white p-4 shadow-xl sm:-right-8" style={{ animationDelay: "0.5s" }}>
             <p className="flex items-center gap-1.5 text-xs font-bold text-muted">
