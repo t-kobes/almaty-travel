@@ -3,17 +3,37 @@
 import { MessageCircle, Phone } from "lucide-react";
 import { useEffect, useState } from "react";
 import { PHONE, PHONE_HREF, wa } from "@/lib/data";
+import { useLang, type Lang } from "@/lib/i18n";
 import { Logo } from "./Logo";
 
 const NAV = [
-  { href: "#routes", label: "Маршруты" },
-  { href: "#included", label: "Что входит" },
-  { href: "#reviews", label: "Отзывы" },
-  { href: "#winter", label: "Зимой" },
-  { href: "#faq", label: "Вопросы" },
+  { href: "#routes", label: { ru: "Маршруты", en: "Routes" } },
+  { href: "#included", label: { ru: "Что входит", en: "What’s included" } },
+  { href: "#reviews", label: { ru: "Отзывы", en: "Reviews" } },
+  { href: "#winter", label: { ru: "Зимой", en: "Winter" } },
+  { href: "#faq", label: { ru: "Вопросы", en: "FAQ" } },
 ];
 
+function LangSwitch() {
+  const { lang, setLang } = useLang();
+  return (
+    <div role="group" aria-label="Language" className="relative grid grid-cols-2 rounded-full border-2 border-line bg-white p-0.5 text-xs font-extrabold">
+      <span
+        aria-hidden
+        className="absolute inset-y-0.5 left-0.5 w-[calc(50%-2px)] rounded-full bg-sky transition-transform duration-500 ease-[cubic-bezier(0.16,1,0.3,1)]"
+        style={{ transform: lang === "en" ? "translateX(100%)" : "none" }}
+      />
+      {(["ru", "en"] as Lang[]).map((l) => (
+        <button key={l} type="button" aria-pressed={lang === l} onClick={() => setLang(l)} className={`relative rounded-full px-2.5 py-1.5 uppercase transition-colors ${lang === l ? "text-white" : "text-ink/60 hover:text-ink"}`}>
+          {l}
+        </button>
+      ))}
+    </div>
+  );
+}
+
 export function Header() {
+  const { t } = useLang();
   const [scrolled, setScrolled] = useState(false);
   useEffect(() => {
     const on = () => setScrolled(window.scrollY > 16);
@@ -31,21 +51,22 @@ export function Header() {
         <nav className="hidden items-center gap-7 text-[15px] font-semibold lg:flex">
           {NAV.map((n) => (
             <a key={n.href} href={n.href} className="text-ink/75 transition-colors hover:text-sky">
-              {n.label}
+              {t(n.label)}
             </a>
           ))}
         </nav>
-        <div className="flex items-center gap-3">
+        <div className="flex items-center gap-2.5 sm:gap-3">
+          <LangSwitch />
           <a href={PHONE_HREF} className="hidden items-center gap-2 text-[15px] font-bold xl:flex">
             <Phone size={16} className="text-sky" /> {PHONE}
           </a>
           <a
-            href={wa("Здравствуйте! Хочу подобрать тур из Алматы.")}
+            href={wa(t({ ru: "Здравствуйте! Хочу подобрать тур из Алматы.", en: "Hello! I’d like to plan a tour from Almaty." }))}
             target="_blank"
             rel="noopener"
             className="press inline-flex items-center gap-2 rounded-full bg-wa px-4 py-2.5 text-sm font-extrabold text-white shadow-[0_8px_20px_-8px_rgb(31_174_85/0.7)] hover:brightness-105"
           >
-            <MessageCircle size={16} /> <span className="hidden sm:inline">Написать в</span> WhatsApp
+            <MessageCircle size={16} /> <span className="hidden sm:inline">{t({ ru: "Написать в", en: "Chat on" })}</span> WhatsApp
           </a>
         </div>
       </div>

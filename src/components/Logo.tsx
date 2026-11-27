@@ -1,4 +1,9 @@
+"use client";
+
+import { useLang } from "@/lib/i18n";
+
 export function Logo({ className = "" }: { className?: string }) {
+  const { t } = useLang();
   return (
     <span className={`inline-flex items-center gap-2.5 ${className}`}>
       <svg width="34" height="34" viewBox="0 0 64 64" aria-hidden>
@@ -8,7 +13,7 @@ export function Logo({ className = "" }: { className?: string }) {
       </svg>
       <span className="leading-none">
         <span className="display block text-[15px] font-bold tracking-tight">Kazakhstan Travel</span>
-        <span className="mt-1 block text-[11px] font-semibold text-muted">частные туры · с 2011</span>
+        <span className="mt-1 block text-[11px] font-semibold text-muted">{t({ ru: "частные туры · с 2011", en: "private tours · since 2011" })}</span>
       </span>
     </span>
   );

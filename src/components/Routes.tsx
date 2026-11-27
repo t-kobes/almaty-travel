@@ -4,6 +4,7 @@ import Image from "next/image";
 import { ArrowRight, MapPin } from "lucide-react";
 import { useState } from "react";
 import { PLACES, ROUTES, type PlaceId, type Route } from "@/lib/data";
+import { useLang } from "@/lib/i18n";
 
 export const ROUTE_EVENT = "trip:route";
 
@@ -34,14 +35,15 @@ const LABEL: Partial<Record<PlaceId, [number, number, "start" | "end" | "middle"
 };
 
 function Map({ route }: { route: Route }) {
+  const { t } = useLang();
   const active = new Set(route.stops);
   return (
-    <svg viewBox="0 0 600 420" className="h-auto w-full" role="img" aria-label={`Схема маршрута: ${route.stops.map((s) => PLACES[s].name).join(" → ")}`}>
+    <svg viewBox="0 0 600 420" className="h-auto w-full" role="img" aria-label={`${t({ ru: "Схема маршрута", en: "Route map" })}: ${route.stops.map((s) => t(PLACES[s].name)).join(" → ")}`}>
       {/* горы Заилийского Алатау и пустыня Алтын-Эмеля — схематично */}
       <path d="M20 360 L70 318 L110 344 L160 300 L210 340 L260 306 L320 348 L380 312 L440 340 L500 300 L580 350 L580 420 L20 420 Z" fill="#dcefff" />
       <path d="M300 80 Q 360 50 470 70 Q 520 110 470 140 Q 380 160 320 130 Z" fill="#fff0cc" />
       <path d="M60 220 Q 220 190 330 210 T 580 200" fill="none" stroke="#b9dcf5" strokeWidth="6" strokeLinecap="round" />
-      <text x="470" y="210" className="fill-[#7fb4d9] text-[11px] font-semibold">р. Или</text>
+      <text x="470" y="210" className="fill-[#7fb4d9] text-[11px] font-semibold">{t({ ru: "р. Или", en: "Ili River" })}</text>
 
       <path key={route.id} d={pathFor(route.stops)} pathLength={1} fill="none" stroke="#0a6bb5" strokeWidth="4" strokeLinecap="round" strokeLinejoin="round" strokeDasharray="1" className="route-path" style={{ ["--len" as string]: 1 }} />
 
@@ -62,7 +64,7 @@ function Map({ route }: { route: Route }) {
               textAnchor={LABEL[id]?.[2] ?? "start"}
               className={`text-[13px] ${on || id === "almaty" ? "fill-[#12324a] font-extrabold" : "fill-[#8aa0b0] font-semibold"}`}
             >
-              {p.name}
+              {t(p.name)}
             </text>
           </g>
         );
@@ -72,13 +74,14 @@ function Map({ route }: { route: Route }) {
 }
 
 export function Routes() {
+  const { t } = useLang();
   const [route, setRoute] = useState<Route>(ROUTES[0]);
 
   return (
     <section id="routes" className="mx-auto max-w-[1240px] px-4 py-24 sm:px-6 lg:px-8 lg:py-28">
       <div className="reveal max-w-2xl">
-        <h2 className="display text-[clamp(30px,3.6vw,48px)]">Куда поедем?</h2>
-        <p className="mt-4 text-lg text-ink/75">Выберите маршрут — на схеме видно, где побываете. Любой маршрут можно изменить под вас.</p>
+        <h2 className="display text-[clamp(30px,3.6vw,48px)]">{t({ ru: "Куда поедем?", en: "Where shall we go?" })}</h2>
+        <p className="mt-4 text-lg text-ink/75">{t({ ru: "Выберите маршрут — на схеме видно, где побываете. Любой маршрут можно изменить под вас.", en: "Pick a route to see it on the map. Any route can be tailored to you." })}</p>
       </div>
 
       <div className="mt-10 grid items-start gap-6 lg:grid-cols-[1fr_1.05fr]">
@@ -99,9 +102,9 @@ export function Routes() {
                     <Image src={r.photo} alt="" fill sizes="64px" className="object-cover" />
                   </span>
                   <span className="min-w-0 flex-1">
-                    <span className={`inline-block rounded-full px-2.5 py-0.5 text-xs font-extrabold ${on ? "bg-sun text-ink" : "bg-cream text-ink/80"}`}>{r.days}</span>
-                    <span className="mt-1 block truncate font-extrabold">{r.title}</span>
-                    <span className="block truncate text-sm text-muted">{r.note}</span>
+                    <span className={`inline-block rounded-full px-2.5 py-0.5 text-xs font-extrabold ${on ? "bg-sun text-ink" : "bg-cream text-ink/80"}`}>{t(r.days)}</span>
+                    <span className="mt-1 block truncate font-extrabold">{t(r.title)}</span>
+                    <span className="block truncate text-sm text-muted">{t(r.note)}</span>
                   </span>
                   <ArrowRight size={18} className={`shrink-0 transition-transform ${on ? "translate-x-0 text-sky" : "-translate-x-1 text-ink/30 group-hover:translate-x-0"}`} />
                 </button>
@@ -113,8 +116,8 @@ export function Routes() {
         <div className="min-w-0 lg:sticky lg:top-24">
           <div className="overflow-hidden rounded-[28px] border border-line bg-white shadow-[0_30px_60px_-40px_rgb(18_50_74/0.5)]">
             <div className="relative aspect-[16/9]">
-              <Image key={route.photo} src={route.photo} alt={route.title} fill sizes="(min-width: 1024px) 50vw, 100vw" className="rise object-cover" />
-              <span className="absolute left-4 top-4 rounded-full bg-white/90 px-3 py-1.5 text-sm font-extrabold">{route.days}</span>
+              <Image key={route.photo} src={route.photo} alt={t(route.title)} fill sizes="(min-width: 1024px) 50vw, 100vw" className="rise object-cover" />
+              <span className="absolute left-4 top-4 rounded-full bg-white/90 px-3 py-1.5 text-sm font-extrabold">{t(route.days)}</span>
             </div>
             <div className="bg-cream/60 p-4">
               <Map route={route} />
@@ -122,7 +125,7 @@ export function Routes() {
             <div className="flex flex-col gap-4 p-5 sm:flex-row sm:items-center sm:justify-between">
               <p className="flex items-start gap-2 text-sm font-semibold text-ink/80">
                 <MapPin size={18} className="mt-0.5 shrink-0 text-sky" />
-                {route.stops.map((s) => PLACES[s].name).join(" → ")}
+                {route.stops.map((s) => t(PLACES[s].name)).join(" → ")}
               </p>
               <button
                 type="button"
@@ -132,11 +135,11 @@ export function Routes() {
                 }}
                 className="press shrink-0 rounded-full bg-sky px-6 py-3 font-extrabold text-white hover:brightness-110"
               >
-                Узнать цену
+                {t({ ru: "Узнать цену", en: "Get a price" })}
               </button>
             </div>
           </div>
-          <p className="mt-2 text-xs text-muted">Схема не в масштабе.</p>
+          <p className="mt-2 text-xs text-muted">{t({ ru: "Схема не в масштабе.", en: "Map not to scale." })}</p>
         </div>
       </div>
     </section>
