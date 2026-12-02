@@ -55,6 +55,10 @@ npm run dev
 
 Только реальные фотографии: снимки маршрутов с сайта Kazakhstan Travel (заказчик задачи) и Unsplash (по лицензии Unsplash). Сгенерированных изображений нет.
 
+## Лицензия
+
+Код — [MIT](LICENSE). Фотографии принадлежат их авторам и под лицензию не попадают.
+
 ## Автор
 
 Тамерлан Кобес — [github.com/t-kobes](https://github.com/t-kobes) · [портфолио](https://tamerlan-portfolio.vercel.app)
